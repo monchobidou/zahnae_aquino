@@ -350,7 +350,7 @@
     --font-pixel: var(--font-chrome);
     --font-read: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    --muted: #4F534C;
+    --muted: #2A2833; /* light mode: grey text shown as black */
     --dither: #C9D3C5;
     --chrome: #FFFFFF;
     --step-0: 1.0625rem;
@@ -581,8 +581,7 @@
   .show-tix { font-family: var(--font-chrome); font-weight: 700; white-space: nowrap; }
   .shows-empty { margin: 0; }
   @media (max-width: 640px) {
-    .show { grid-template-columns: 56px minmax(0,1fr); gap: 4px 14px; }
-    .show-tix { grid-column: 2; justify-self: start; }
+    .show { grid-template-columns: 56px minmax(0,1fr) auto; gap: 4px 10px; }
   }
 
   /* all lowercase, except names marked keep-case */
@@ -601,6 +600,75 @@
   @media (max-width: 380px) {
     nav ul a { font-size: 0.85rem; padding: 1px 2px; }
     nav ul a.nav-cta { padding: 0 5px; }
+  }
+
+  /* pink link style everywhere (was underlined) */
+  #fun-credits .deals a,
+  .deals a, .social a, .show-tix, .shows-empty a, .contact .links a {
+    color: var(--pink); text-decoration: none; font-weight: 600;
+  }
+  .deals a:hover, .social a:hover, .show-tix:hover, .shows-empty a:hover, .contact .links a:hover { background: var(--ink); color: var(--chrome); }
+  .file-name { text-decoration: none; color: var(--pink); font-weight: 700; }
+  /* now_playing box keeps the original underlined links */
+  #fun-top .social a {
+    color: var(--ink); font-weight: inherit; text-decoration: underline;
+    text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px;
+  }
+  #fun-top .social a:hover { background: var(--butter); color: #2A2833; }
+  /* tickets sit top right, level with the show title */
+  .show { align-items: start; }
+  .show-date { align-self: center; }
+  .show-tix { align-self: start; line-height: inherit; }
+
+  /* book me links: below the window, centered, menu-bar font, green, no underline */
+  .fun-links { justify-content: center; gap: 6px 22px; margin-top: 6px; }
+  .fun-links a {
+    font-family: var(--font-chrome); font-size: 1.05rem; font-weight: 700; color: var(--accent);
+    text-decoration: none; padding: 1px 6px; background: var(--bg);
+  }
+  .fun-links a:hover { background: var(--ink); color: var(--chrome); }
+
+  /* ================= phone polish (desktop untouched) ================= */
+  @media (max-width: 640px) {
+    /* tighter rhythm: less dead space between and inside windows */
+    .wrap { gap: 26px; }
+    .hero, .landing { margin-top: 14px; }
+    .sec { gap: 12px; }
+    .window > .window-body { padding: 18px 16px; }
+    .wrap > .window::after, .sec > .window::after { height: 12px; background-size: 9px 9px, auto; }
+    .divider { font-size: 0.75rem; }
+
+    /* home: photo beside the greeting so both choices start on the first screen */
+    .landing .window-body { gap: 18px; }
+    .intro { grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: center; }
+    .headshot { max-width: none; box-shadow: 4px 4px 0 var(--pink); }
+    .landing h1 { font-size: 1.6rem; }
+    .intro p { font-size: 0.95rem; }
+    .choices { gap: 16px; }
+    .choice { padding: 14px; gap: 8px; }
+    .choice pre { font-size: 0.8rem; padding: 6px 8px; }
+    .choice h2 { font-size: 1.3rem; }
+
+    /* side heroes: smaller cat, greeting on one line */
+    .hero .window-body { gap: 14px; }
+    .cat { font-size: 0.8rem; padding: 8px 10px; }
+    .hero h1 { font-size: 1.85rem; }
+    .tagline { font-size: 1.05rem; }
+
+    /* three-card rows become swipeable cards with a peek of the next one */
+    .plan, .quotes:not(.one) {
+      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%;
+      gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory; scroll-padding-inline: 16px;
+      margin-inline: -16px; padding: 2px 16px 12px;
+      scrollbar-width: none;
+    }
+    .plan::-webkit-scrollbar, .quotes:not(.one)::-webkit-scrollbar { display: none; }
+    .plan > .window, .quotes:not(.one) > .window { scroll-snap-align: start; }
+    .sec:has(> .plan) .sec-head::after, .sec:has(> .quotes:not(.one)) .sec-head::after {
+      content: "swipe ->"; margin-left: auto; align-self: center;
+      font-family: var(--font-chrome); font-size: 0.85rem; color: var(--muted);
+    }
   }
 </style>
 </head>
@@ -716,7 +784,7 @@
         <div class="status">
           <span>looking for:</span><b>gtm roles in nyc</b>
         </div>
-        <div class="social"><span>watch:</span><a href="https://www.youtube.com/watch?v=L8nf2S5yY44">my TEDx talk -&gt;</a></div>
+        <div class="social"><span>watch:</span><a href="https://www.youtube.com/watch?v=L8nf2S5yY44">my TEDx talk</a></div>
       </div>
     </div>
   </header>
@@ -787,14 +855,14 @@
           </div>
           <div class="deal">
             <div><b>Managing Consultant &amp; Events Director, Fun &amp; Flirty LLC</b><small>Launched a live comedy-dating show business. Used market research to plan weekly events and ran the campaigns that filled them.</small><span class="stage">2022 - 2025</span></div>
-            <div class="result">40+ sellouts</div>
+            <div class="result">40+ sold out shows</div>
           </div>
           <div class="deal">
             <div><b>Head of Product Management, Activism Always</b><small>Pitched program impact to investors and represented the company on industry panels about inclusivity in tech.</small><span class="stage">2021 - 2022</span></div>
             <div class="result">seed funded</div>
           </div>
           <div class="deal">
-            <div><b>AR/VR Software Lead, California Cybersecurity Institute</b><small>Led VR training simulations for a projected 100K users, then pitched the work on the TEDx stage. <a href="https://www.youtube.com/watch?v=L8nf2S5yY44">watch the talk -&gt;</a></small><span class="stage">2019 - 2021</span></div>
+            <div><b>AR/VR Software Lead, California Cybersecurity Institute</b><small>Led VR training simulations for a projected 100K users, then pitched the work on the TEDx stage. <a href="https://www.youtube.com/watch?v=L8nf2S5yY44">watch the talk</a></small><span class="stage">2019 - 2021</span></div>
             <div class="result">TEDx talk</div>
           </div>
           <div class="deal">
@@ -917,12 +985,6 @@
             <span class="mail" id="pro-mail">zahahanae@gmail.com</span>
             <button type="button" id="pro-copy">copy</button>
           </div>
-          <!-- EDIT: your links -->
-          <div class="links">
-            <a href="book.html">grab 15 min</a>
-            <a href="https://www.linkedin.com/in/zahnaeaquino/">linkedin</a>
-            <a href="https://drive.google.com/file/d/14th2UitSHZMth_Minh_HWAIltlzyJ7XM/view?usp=sharing">resume</a>
-          </div>
         </div>
 <pre class="mailbox" aria-hidden="true">  .-------.
   | [o o] |
@@ -931,6 +993,12 @@
   | |456| |
   '-------'</pre>
       </div>
+    </div>
+    <!-- EDIT: your links -->
+    <div class="links fun-links">
+      <a href="book.html">grab 15 min</a>
+      <a href="https://www.linkedin.com/in/zahnaeaquino/">linkedin</a>
+      <a href="https://drive.google.com/file/d/14th2UitSHZMth_Minh_HWAIltlzyJ7XM/view?usp=sharing">resume</a>
     </div>
   </section>
 
@@ -1014,7 +1082,7 @@
             <a class="show-tix" href="https://westsidecomedyclub.com/shows/funy-new-talent-showcase-17513?tickets">tickets -&gt;</a>
           </li>
         </ul>
-        <p class="shows-empty" hidden>no shows on the calendar right now. want me at yours? <a href="#fun-hello">book me -&gt;</a></p>
+        <p class="shows-empty" hidden>no shows on the calendar right now. want me at yours? <a href="#fun-hello">book me</a></p>
       </div>
     </div>
   </section>
@@ -1078,11 +1146,11 @@
         <!-- EDIT: most recent first. Duplicate a .deal block per credit. -->
         <div class="deals">
           <div class="deal">
-            <div><b>Private &amp; partner shows, curator &amp; producer</b><small>I curate custom comedy shows for venues, events, and companies, built around their crowd. Recent rooms include a Fun &amp; Flirty comedy dating show at Portland Art Museum's Tomorrow Theater, a Valentine's show at Pacific Science Center's Science After Dark, and a VC comedy night roasting Seattle venture partners, presented by J.P. Morgan, Cooley, and KBF Advisory.<span class="credit-links"><a href="https://portlandartmuseum.org/event/fun-flirty-a-comedy-dating-show/">portland art museum -&gt;</a><a href="https://secretseattle.co/valentines-day-pacific-science-center/">pacific science center -&gt;</a><a href="https://luma.com/ldqby8hs">vc comedy night -&gt;</a></span></small><span class="stage">seattle · portland · 2024-2026</span></div>
+            <div><b>Private &amp; partner shows, curator &amp; producer</b><small>I curate custom comedy shows for venues, events, and companies, built around their crowd. Recent rooms include a Fun &amp; Flirty comedy dating show at Portland Art Museum's Tomorrow Theater, a Valentine's show at Pacific Science Center's Science After Dark, and a VC comedy night roasting Seattle venture partners, presented by J.P. Morgan, Cooley, and KBF Advisory.<span class="credit-links"><a href="https://portlandartmuseum.org/event/fun-flirty-a-comedy-dating-show/">portland art museum</a><a href="https://secretseattle.co/valentines-day-pacific-science-center/">pacific science center</a><a href="https://luma.com/ldqby8hs">vc comedy night</a></span></small><span class="stage">seattle · portland · 2024-2026</span></div>
             <div class="result">private events</div>
           </div>
           <div class="deal">
-            <div><b>The Stranger's Undisputable Champion of Comedy</b><small>Picked for The Stranger's annual showcase of Seattle's funniest comedians, with a featured interview, and performed at Washington Hall.<span class="credit-links"><a href="https://www.thestranger.com/comedy/zahnae-aquino-is-an-undisputable-champion-of-comedy-79992541/">read the interview -&gt;</a></span></small><span class="stage">seattle · apr 2025</span></div>
+            <div><b>The Stranger's Undisputable Champion of Comedy</b><small>Picked for The Stranger's annual showcase of Seattle's funniest comedians, with a featured interview, and performed at Washington Hall.<span class="credit-links"><a href="https://www.thestranger.com/comedy/zahnae-aquino-is-an-undisputable-champion-of-comedy-79992541/">read the interview</a></span></small><span class="stage">seattle · apr 2025</span></div>
             <div class="result">champion of comedy</div>
           </div>
           <div class="deal">
@@ -1090,8 +1158,8 @@
             <div class="result">headliner bills</div>
           </div>
           <div class="deal">
-            <div><b>Fun &amp; Flirty, producer &amp; marketing director</b><small>Built and ran a hybrid comedy-dating show. Researched what audiences wanted, programmed weekly and monthly shows, and led the content, marketing, and production teams. <a href="https://instagram.com/wearefunandflirty">@wearefunandflirty -&gt;</a></small><span class="stage">seattle · 2022-2025</span></div>
-            <div class="result">40+ sellouts</div>
+            <div><b>Fun &amp; Flirty, producer &amp; marketing director</b><small>Built and ran a hybrid comedy-dating show. Researched what audiences wanted, programmed weekly and monthly shows, and led the content, marketing, and production teams. <a href="https://instagram.com/wearefunandflirty">@wearefunandflirty</a></small><span class="stage">seattle · 2022-2025</span></div>
+            <div class="result">40+ sold out shows</div>
           </div>
           <div class="deal">
             <div><b><span class="keep-case">TEDxSanLuisObispo</span>, speaker</b><small>A talk on virtual reality's social impact. First time holding a big room's attention for a full set.</small><span class="stage">san luis obispo · 2020</span></div>
@@ -1110,7 +1178,7 @@
 
   <!-- ================= SERVICES ================= -->
   <section class="sec" id="fun-book">
-    <div class="sec-head"><h2>put me on your show</h2><span class="kao">ε=ε=┌( &gt;_&lt;)┘</span><span class="path">cat services.txt</span></div>
+    <div class="sec-head"><h2>put me in your program</h2><span class="kao">ε=ε=┌( &gt;_&lt;)┘</span><span class="path">cat services.txt</span></div>
     <!-- EDIT: say what you'll actually take on -->
     <div class="plan offer">
       <div class="window">
@@ -1179,13 +1247,6 @@
             <span class="mail" id="fun-mail">zahahanae@gmail.com</span>
             <button type="button" id="fun-copy">copy</button>
           </div>
-          <!-- EDIT: your links -->
-          <div class="links">
-            <a href="book.html">grab 15 min</a>
-            <a href="https://instagram.com/zahahanae">instagram @zahahanae</a>
-            <a href="https://instagram.com/wearefunandflirty">fun &amp; flirty</a>
-            <a href="https://www.linkedin.com/in/zahnaeaquino/">linkedin</a>
-          </div>
         </div>
 <pre class="mailbox ticket" aria-hidden="true">.----------------.
 | ADMIT ONE   *  |
@@ -1193,6 +1254,13 @@
 |  row A  seat 1 |
 '----------------'</pre>
       </div>
+    </div>
+    <!-- EDIT: your links -->
+    <div class="links fun-links">
+      <a href="book.html">grab 15 min</a>
+      <a href="https://instagram.com/zahahanae">instagram @zahahanae</a>
+      <a href="https://instagram.com/wearefunandflirty">fun &amp; flirty</a>
+      <a href="https://www.linkedin.com/in/zahnaeaquino/">linkedin</a>
     </div>
   </section>
 

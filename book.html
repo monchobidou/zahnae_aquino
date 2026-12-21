@@ -362,7 +362,7 @@
     --font-pixel: var(--font-chrome);
     --font-read: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    --muted: #4F534C;
+    --muted: #2A2833; /* light mode: grey text shown as black */
     --dither: #C9D3C5;
     --chrome: #FFFFFF;
     --step-0: 1.0625rem;
@@ -509,6 +509,9 @@
     .window > .window-body { padding: 20px 18px; }
     nav ul a { font-size: 0.95rem; }
   }
+  /* pink link style (matches the main site) */
+  .fallback a, footer a { color: var(--pink); text-decoration: none; font-weight: 600; }
+  .fallback a:hover, footer a:hover { background: var(--ink); color: var(--chrome); }
 </style>
 </head>
 <body>
@@ -549,7 +552,7 @@
 
   <p class="fallback">
     <span>calendar not loading?</span>
-    <a href="https://calendar.app.google/k5Y7UoTLn8Gfgj5r7">open it in a new tab -&gt;</a>
+    <a href="https://calendar.app.google/k5Y7UoTLn8Gfgj5r7">open it in a new tab</a>
     <span>or email zahahanae@gmail.com</span>
   </p>
 
