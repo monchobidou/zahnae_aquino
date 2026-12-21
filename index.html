@@ -500,6 +500,9 @@
   }
   .cta-btn:hover { background: var(--pink); color: #fff; }
   .cta-btn:active { background: var(--ink); color: var(--chrome); }
+  @media (max-width: 640px) {
+    .home-cta { flex-direction: column; text-align: center; }
+  }
 
   .credit-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; }
   .credit-links a { white-space: nowrap; }
