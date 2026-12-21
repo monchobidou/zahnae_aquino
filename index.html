@@ -567,6 +567,24 @@
     .px-icon { width: 64px; }
   }
 
+  /* ---------- upcoming shows ---------- */
+  .shows { list-style: none; margin: 0; padding: 0; display: grid; }
+  .show { display: grid; grid-template-columns: 64px minmax(0,1fr) auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
+  .show:first-child { padding-top: 0; }
+  .show:last-child { border-bottom: 0; padding-bottom: 0; }
+  .show-date { display: grid; justify-items: center; border: 2px solid var(--ink); background: var(--accent-soft); box-shadow: 3px 3px 0 var(--ink); font-family: var(--font-chrome); font-weight: 700; line-height: 1.05; padding: 4px 0 5px; }
+  .show-date b { font-size: 1.6rem; }
+  .show-date span { font-size: 0.8rem; }
+  .show-info { display: grid; gap: 2px; min-width: 0; }
+  .show-info small { color: var(--muted); font-size: 0.95rem; }
+  .show-time { justify-self: start; margin-top: 4px; font-family: var(--font-chrome); font-size: 0.85rem; padding: 0 6px; border: 1px solid var(--ink); background: var(--accent-soft); color: var(--ink); }
+  .show-tix { font-family: var(--font-chrome); font-weight: 700; white-space: nowrap; }
+  .shows-empty { margin: 0; }
+  @media (max-width: 640px) {
+    .show { grid-template-columns: 56px minmax(0,1fr); gap: 4px 14px; }
+    .show-tix { grid-column: 2; justify-self: start; }
+  }
+
   /* all lowercase, except names marked keep-case */
   body, button, .label { text-transform: lowercase; }
   .keep-case { text-transform: none; }
@@ -925,6 +943,7 @@
     <a class="logo" href="#home" title="Back to home">zahnae<span>.</span>live</a>
     <div class="switcher" role="group" aria-label="Choose a version"><a href="#pro">professional</a><a href="#fun" class="on" aria-current="page">comedian</a></div>
     <ul>
+      <li><a href="#fun-shows">shows</a></li>
       <li><a href="#fun-numbers">numbers</a></li>
       <li><a href="#fun-about">about</a></li>
       <li><a href="#fun-credits">credits</a></li>
@@ -962,6 +981,35 @@
   </header>
 
   <div class="divider" aria-hidden="true">ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha. ha.</div>
+
+  <!-- ================= UPCOMING SHOWS ================= -->
+  <section class="sec" id="fun-shows">
+    <div class="sec-head"><h2>upcoming shows</h2><span class="kao">ヽ(°〇°)ﾉ</span><span class="path">cal --upcoming</span></div>
+    <div class="window">
+      <div class="titlebar"><span>upcoming_shows.cal</span><span class="btns" aria-hidden="true">[-][o][x]</span></div>
+      <div class="window-body">
+        <!-- EDIT: one <li class="show"> per show, soonest first. data-date (YYYY-MM-DD) hides it the day after the show. -->
+        <ul class="shows">
+          <li class="show" data-date="2026-12-27">
+            <div class="show-date"><span>sun</span><b>27</b><span>dec</span></div>
+            <div class="show-info"><b>Opening for Austin Nasso</b><small>New York Comedy Club Stamford · stamford, ct</small><span class="show-time">7:00 pm</span></div>
+            <a class="show-tix" href="https://stamford.newyorkcomedyclub.com/events/austin-nasso-2026-06-04190000">tickets -&gt;</a>
+          </li>
+          <li class="show" data-date="2027-01-04">
+            <div class="show-date"><span>mon</span><b>4</b><span>jan</span></div>
+            <div class="show-info"><b>Gotham's New Talent Show</b><small>Gotham Comedy Club · nyc</small><span class="show-time">7:00 pm</span></div>
+            <a class="show-tix" href="https://gothamcomedyclub.com/events/gotham-s-new-talent-show2027hcseeqk/">tickets -&gt;</a>
+          </li>
+          <li class="show" data-date="2027-01-09">
+            <div class="show-date"><span>sat</span><b>9</b><span>jan</span></div>
+            <div class="show-info"><b>FUNY New Talent Showcase</b><small>West Side Comedy Club · nyc</small><span class="show-time">6:00 pm</span></div>
+            <a class="show-tix" href="https://westsidecomedyclub.com/shows/funy-new-talent-showcase-17513?tickets">tickets -&gt;</a>
+          </li>
+        </ul>
+        <p class="shows-empty" hidden>no shows on the calendar right now. want me at yours? <a href="#fun-hello">book me -&gt;</a></p>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= NUMBERS ================= -->
   <section class="sec" id="fun-numbers">
@@ -1197,6 +1245,18 @@
     });
   });
 }
+</script>
+<script>
+  /* hide shows once their date has passed */
+  (function () {
+    var t = new Date(), today = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+    var left = 0;
+    document.querySelectorAll('.show[data-date]').forEach(function (li) {
+      if (li.dataset.date < today) li.remove(); else left++;
+    });
+    var empty = document.querySelector('.shows-empty');
+    if (empty && !left) empty.hidden = false;
+  })();
 </script>
 </body>
 </html>
