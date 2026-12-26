@@ -1,0 +1,4 @@
+# The fun & flirty case study is private. Its pages carry a noindex tag,
+# and its encrypted media files should not be crawled at all.
+User-agent: *
+Disallow: /*.bin$
